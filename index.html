@@ -5,364 +5,226 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beauty & Lifestyle | Online Store</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f8f8f8;color:#333;line-height:1.6;padding-bottom:68px}
-a{text-decoration:none}
-.top-header{width:100%;height:90px;background:#fff;display:flex;align-items:center;justify-content:flex-start;padding:8px 18px;box-shadow:0 2px 8px #00000014}
-.logo{width:150px;height:150px;object-fit:contain;flex-shrink:0;margin-right:12px}
-.page-name{font:700 28px Georgia,"Times New Roman",serif;color:#b77900;letter-spacing:.5px;white-space:nowrap}
-.store-strip{background:#fff8e8;padding:12px 5%;display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;color:#72520d;font-size:14px}
+:root{--gold:#b98218;--gold2:#e2b64d;--ink:#25231f;--muted:#777;--cream:#fff9ed;--line:#eee7da;--red:#df3650;--green:#20ad5b;--blue:#087bea}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,"Noto Sans Bengali",sans-serif}
+body{background:#faf9f6;color:var(--ink);line-height:1.6;padding-bottom:72px}
+a{text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.top-header{background:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 3px 18px #30230d12}
+.header-inner{max-width:1200px;margin:auto;min-height:82px;padding:10px 20px;display:flex;align-items:center;gap:15px}
+.menu-wrap{position:relative}.menu-dots{border:0;background:#fff8e8;color:var(--gold);font-size:24px;width:42px;height:42px;border-radius:12px}
+.logo{width:58px;height:58px;object-fit:contain}.page-name{font:700 25px Georgia,serif;color:#a66e08;white-space:nowrap}
+.header-spacer{flex:1}.header-cart{background:#27251f;color:#fff;border:0;border-radius:30px;padding:11px 17px;font-weight:bold}
+.category-dropdown{display:none;position:absolute;top:50px;left:0;background:#fff;min-width:190px;box-shadow:0 8px 25px #0002;border:1px solid var(--line);border-radius:12px;padding:8px;z-index:1200}
+.category-dropdown.show{display:block}.category-dropdown button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:11px;border-radius:8px}.category-dropdown button:hover{background:var(--cream)}
+.store-strip{background:#fff5df;color:#79570f;padding:9px 15px;display:flex;justify-content:center;gap:30px;flex-wrap:wrap;font-size:13px}
 .container{max-width:1200px;margin:auto;padding:20px}
-.section{padding:35px 0}
-.section-title{font-size:28px;text-align:center;margin-bottom:22px;color:#c78a00}
-.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.category-card{background:#fff;border:1px solid #eee;border-radius:12px;padding:15px 8px;text-align:center;cursor:pointer;transition:.2s;color:#333}
-.category-card:hover,.category-card.active{border-color:#c58a17;box-shadow:0 3px 12px #00000012;transform:translateY(-2px)}
-.category-icon{width:76px;height:76px;border-radius:50%;margin:0 auto 8px;background:#fff4d9;display:flex;align-items:center;justify-content:center;font-size:34px}
-.category-card h3{font-size:15px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
-.toolbar h2{font-size:23px;color:#a96f00}
-.cart-open{background:#222;color:#fff;border:0;border-radius:7px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.hero{margin:22px 0 30px;background:linear-gradient(115deg,#fff4d8,#f5dfae 55%,#fff9ed);border:1px solid #f0dfb9;border-radius:22px;min-height:290px;padding:42px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px;overflow:hidden}
+.hero-kicker{color:#98650b;font-weight:bold;letter-spacing:1px;font-size:13px;text-transform:uppercase}
+.hero h1{font:700 clamp(30px,4vw,46px) Georgia,serif;color:#49340d;line-height:1.2;margin:10px 0}
+.hero p{color:#6d5b39;max-width:520px;margin-bottom:20px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-btn{display:inline-block;padding:12px 20px;border-radius:9px;font-weight:bold}.hero-btn.primary{background:#a9710e;color:#fff}.hero-btn.light{background:#fff;color:#79570f;border:1px solid #e8d4a8}
+.hero-art{min-height:190px;display:flex;align-items:center;justify-content:center;font-size:100px;filter:drop-shadow(0 12px 12px #8b641c22)}
+.section{padding:26px 0}.section-title{text-align:center;font-size:28px;color:#9e6b10;margin-bottom:20px}.section-sub{text-align:center;color:var(--muted);margin:-12px 0 22px;font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.category-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 8px;text-align:center;color:var(--ink);transition:.2s}
+.category-card:hover,.category-card.active{border-color:var(--gold2);box-shadow:0 7px 20px #8a641b12;transform:translateY(-2px)}
+.category-icon{width:65px;height:65px;border-radius:50%;margin:0 auto 8px;background:#fff4dc;display:grid;place-items:center;font-size:30px}
+.category-card h3{font-size:14px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 14px}
+.toolbar h2{font-size:23px;color:#62450f}
+.search-wrap{display:flex;gap:8px;flex:1;max-width:440px}
+.search-wrap input{width:100%;border:1px solid #e5dfd3;border-radius:30px;padding:12px 17px;outline:none;background:#fff}
+.search-wrap input:focus{border-color:var(--gold)}
 .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.product-card{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}
-.product-card:hover{box-shadow:0 5px 18px #00000014;transform:translateY(-2px)}
-.product-card img{width:100%;height:220px;object-fit:contain;background:#fff;padding:10px}
-.product-info{padding:14px}
-.product-info h3{font-size:17px;margin-bottom:6px}
-.price{font-size:19px;font-weight:bold;color:#d22d45}
-.old-price{font-size:14px;color:#888;text-decoration:line-through;margin-left:7px;font-weight:normal}
-.primary-btn,.secondary-btn,.green-btn{display:block;width:100%;border:0;border-radius:7px;padding:12px;margin-top:9px;font-size:15px;font-weight:bold;cursor:pointer;color:#fff;text-align:center}
-.primary-btn{background:#e52d4b}.secondary-btn{background:#222}.green-btn{background:#20a943}
-.view{display:none}.view.active{display:block}
-.back-btn{border:0;background:#eee;padding:10px 15px;border-radius:7px;cursor:pointer;margin-bottom:16px}
-.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#fff;padding:22px;border-radius:12px}
-.detail-image{width:100%;height:390px;object-fit:contain}
-.detail-title{font-size:27px;margin:12px 0}
-.detail-description{color:#666;margin:14px 0}
-.quantity{display:flex;align-items:center;gap:15px;margin:18px 0}
-.quantity button,.cart-qty button{width:36px;height:36px;border:1px solid #ddd;background:#fafafa;border-radius:5px;font-size:20px;cursor:pointer}
-.quantity span{font-weight:bold;min-width:20px;text-align:center}
-.detail-actions{max-width:420px}
-.cart-panel,.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px #0000000d}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;cursor:pointer}
+.product-card:hover{box-shadow:0 10px 25px #00000012;transform:translateY(-3px)}
+.product-card img{width:100%;height:225px;object-fit:contain;background:#fff;padding:14px}
+.product-info{padding:14px}.product-info h3{font-size:16px;min-height:48px}.price{font-size:19px;font-weight:bold;color:var(--red);margin:7px 0}.old-price{font-size:13px;color:#999;text-decoration:line-through;margin-left:7px;font-weight:normal}
+.primary-btn,.secondary-btn,.green-btn{display:block;width:100%;border:0;border-radius:9px;padding:11px;margin-top:9px;font-size:14px;font-weight:bold;color:#fff;text-align:center}
+.primary-btn{background:var(--red)}.secondary-btn{background:#292722}.green-btn{background:var(--green)}
+.view{display:none}.view.active{display:block}.back-btn{border:0;background:#eee9df;padding:10px 15px;border-radius:8px;margin:8px 0 16px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#fff;padding:24px;border:1px solid var(--line);border-radius:17px}
+.detail-image{width:100%;height:390px;object-fit:contain}.detail-title{font-size:27px;margin:12px 0}.detail-description{color:#666;margin:14px 0}
+.quantity{display:flex;align-items:center;gap:15px;margin:18px 0}.quantity button,.cart-qty button{width:36px;height:36px;border:1px solid #ddd;background:#fafafa;border-radius:7px;font-size:20px}
+.quantity span{font-weight:bold;min-width:20px;text-align:center}.detail-actions{max-width:420px}
+.cart-panel,.info-card{background:#fff;padding:20px;border:1px solid var(--line);border-radius:15px}
 .cart-row{display:grid;grid-template-columns:75px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #eee}
-.cart-row img{width:75px;height:70px;object-fit:contain}
-.cart-row h4{font-size:15px}
-.cart-row button{border:0;background:#ffe8e8;color:#a00;padding:7px 9px;border-radius:5px;cursor:pointer}
-.cart-qty{display:flex;align-items:center;gap:7px;margin-top:5px}
-.cart-qty button{width:auto;height:auto;padding:2px 9px;background:#eee;color:#222}
+.cart-row img{width:75px;height:70px;object-fit:contain}.cart-row h4{font-size:15px}.cart-row button.remove{border:0;background:#ffe8e8;color:#a00;padding:7px 9px;border-radius:5px}
+.cart-qty{display:flex;align-items:center;gap:7px;margin-top:5px}.cart-qty button{width:auto;height:auto;padding:2px 9px;background:#eee;color:#222}
 .cart-total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;margin:18px 0}
-.checkout-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.checkout-actions a{color:#fff;text-align:center;padding:12px;border-radius:7px;font-weight:bold}
-.whatsapp{background:#20b85a}.messenger{background:#087bea}.google{background:#e52d4b;grid-column:1/-1}
-.notice{font-size:13px;color:#777;margin-top:10px}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.gallery img{width:100%;height:auto;object-fit:contain;border-radius:10px;display:block}
-.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-.step{background:#fff;padding:20px;border-radius:10px;text-align:center}
-.number{width:50px;height:50px;border-radius:50%;background:#c78a00;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:22px;font-weight:bold}
-.video-box{min-height:220px;background:#fff;border:3px dashed #ccc;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:20px;font-weight:bold;padding:20px;text-align:center}
-.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.placeholder{min-height:180px;background:#fff;border:2px dashed #ccc;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.faq{background:#fff;padding:15px;margin-bottom:10px;border-radius:10px}
-.faq summary{font-size:18px;font-weight:bold;cursor:pointer;list-style:none}
-.faq summary::after{content:"+";float:right;font-size:22px}
-.faq[open] summary::after{content:"−"}
-.faq p{margin-top:12px;line-height:1.7}
-.order-section{text-align:center;padding-bottom:70px}
-.whatsapp-top{display:flex;justify-content:center;margin-bottom:5px}
-.whatsapp-top .whatsapp-btn{background:#25D366;color:#fff;min-width:250px;font-size:18px;box-shadow:0 3px 8px #00000026}
-.btn{display:inline-block;padding:15px 25px;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px}
-.order-btn{background:red;color:#fff}.msg-btn{background:#0084ff;color:#fff}
-.order-buttons{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap}
-.order-buttons .btn{width:250px;margin:5px;font-size:17px}
-.footer{background:#111;color:#fff;text-align:center;padding:30px;margin-top:40px}
-.sticky{position:fixed;bottom:0;left:0;width:100%;background:red;padding:13px;text-align:center;z-index:999}
-.sticky a{color:#fff;font-size:19px;text-decoration:none;font-weight:bold}
-.empty-message{background:#fff;padding:28px;text-align:center;border-radius:10px;color:#666;grid-column:1/-1}
+.checkout-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.checkout-actions a{color:#fff;text-align:center;padding:12px;border-radius:8px;font-weight:bold}
+.whatsapp{background:#20b85a}.messenger{background:#087bea}.google{background:#df3650;grid-column:1/-1}
+.notice{font-size:13px;color:#777;margin-top:10px}.empty-message{background:#fff;padding:28px;text-align:center;border-radius:10px;color:#666;grid-column:1/-1;border:1px dashed #ddd}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gallery img{width:100%;height:220px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.benefits ul{padding-left:20px;margin-top:8px;color:#666}.benefits li{margin:6px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:#fff;padding:20px;border:1px solid var(--line);border-radius:13px;text-align:center}
+.number{width:45px;height:45px;border-radius:50%;background:#c78a00;color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:20px;font-weight:bold}
+.video-box{min-height:180px;background:#fff;border:2px dashed #d8cba9;display:flex;align-items:center;justify-content:center;border-radius:13px;font-size:18px;font-weight:bold;padding:20px;text-align:center;color:#8b6a2b}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.review-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px}.stars{color:#e0a323;letter-spacing:2px}.review-card p{color:#666;font-size:14px;margin-top:7px}
+.faq{background:#fff;padding:15px 17px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px}.faq summary{font-size:16px;font-weight:bold;cursor:pointer;list-style:none}.faq summary:after{content:"+";float:right;color:var(--gold);font-size:20px}.faq[open] summary:after{content:"−"}.faq p{margin-top:10px;color:#666}
+.order-section{text-align:center;padding-bottom:35px}.order-buttons{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:14px 22px;border-radius:9px;font-weight:bold;margin:5px;color:#fff}.whatsapp-btn{background:#25D366;min-width:250px;font-size:17px}.order-btn{background:#df3650}.msg-btn{background:#087bea}
+.footer{background:#211f1b;color:#fff;text-align:center;padding:32px 18px;margin-top:35px}.footer p{color:#d1c8b8;font-size:14px;margin-top:5px}
+.sticky{position:fixed;bottom:0;left:0;width:100%;background:#a9710e;padding:12px;text-align:center;z-index:999;box-shadow:0 -3px 15px #0002}.sticky a{color:#fff;font-size:17px;font-weight:bold}
 @media(max-width:768px){
- .top-header{height:80px;padding:5px 12px}.logo{width:58px;height:58px}.page-name{font-size:23px}
- .container{padding:16px 12px}.section-title{font-size:24px}
- .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
- .category-icon{width:60px;height:60px;font-size:28px}.category-card h3{font-size:13px}
- .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .product-card img{height:155px}.product-info{padding:10px}.product-info h3{font-size:14px}
- .price{font-size:16px}.product-info .primary-btn{font-size:13px;padding:10px 5px}
- .detail-layout{grid-template-columns:1fr;padding:14px;gap:10px}.detail-image{height:270px}.detail-title{font-size:22px}
- .checkout-actions{grid-template-columns:1fr}.google{grid-column:auto}
- .cart-row{grid-template-columns:60px 1fr auto}.cart-row img{width:60px;height:60px}
- .gallery{grid-template-columns:1fr 1fr}.video-box{min-height:180px}
- .order-buttons{gap:5px}.order-buttons .btn{width:45%;min-width:145px;font-size:14px;padding:13px 7px}
- .whatsapp-top .whatsapp-btn{width:90%}.review-grid{grid-template-columns:1fr 1fr}
+ .header-inner{min-height:70px;padding:7px 12px;gap:9px}.logo{width:43px;height:43px}.page-name{font-size:19px}.menu-dots{width:38px;height:38px}.header-cart{padding:9px 12px;font-size:13px}
+ .store-strip{gap:8px 16px;font-size:11px}.container{padding:14px 12px}.hero{padding:25px 20px;min-height:230px;grid-template-columns:1fr .45fr}.hero-art{font-size:65px;min-height:120px}.hero h1{font-size:29px}
+ .section-title{font-size:23px}.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-icon{width:55px;height:55px;font-size:25px}.category-card{padding:12px 5px}.category-card h3{font-size:12px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card img{height:155px}.product-info{padding:10px}.product-info h3{font-size:13px;min-height:42px}.price{font-size:16px}.product-info .primary-btn{font-size:12px;padding:9px 4px}
+ .toolbar{align-items:stretch}.toolbar h2{font-size:19px;width:100%}.search-wrap{max-width:none;order:2}.detail-layout{grid-template-columns:1fr;padding:14px;gap:10px}.detail-image{height:260px}.detail-title{font-size:22px}
+ .checkout-actions{grid-template-columns:1fr}.google{grid-column:auto}.cart-row{grid-template-columns:55px 1fr auto;gap:8px}.cart-row img{width:55px;height:55px}
+ .gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:160px}.benefits,.steps{grid-template-columns:1fr}.review-grid{grid-template-columns:repeat(2,1fr)}
+ .order-buttons .btn{width:46%;min-width:140px;font-size:13px;padding:12px 6px}.whatsapp-btn{width:90%}
 }
-@media(max-width:390px){.categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.top-header{position:relative}
-
-.header-menu{position:relative;margin-right:12px}
-
-.menu-dots{
-  border:0;
-  background:transparent;
-  font-size:27px;
-  cursor:pointer;
-  color:#b77900;
-  padding:5px 10px;
-}
-
-.category-dropdown{
-  display:none;
-  position:absolute;
-  top:45px;
-  left:0;
-  background:white;
-  min-width:170px;
-  box-shadow:0 4px 15px #0002;
-  border-radius:8px;
-  z-index:1000;
-  padding:8px;
-}
-
-.category-dropdown.show{display:block}
-
-.category-dropdown button{
-  display:block;
-  width:100%;
-  border:0;
-  background:white;
-  padding:11px;
-  text-align:left;
-  cursor:pointer;
-  font-size:15px;
-}
-
-.category-dropdown button:hover{
-  background:#fff4d9;
-}
-
+@media(max-width:390px){.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.page-name{font-size:17px}.header-cart{font-size:11px;padding:8px}}
 </style>
 </head>
 <body>
-
 <header class="top-header">
-
- <div class="header-menu">
-    <button class="menu-dots" onclick="toggleCategoryMenu()">☰</button>
-
-    <div class="category-dropdown" id="headerCategoryMenu">
-      <button onclick="selectHeaderCategory('all')">🛍️ সব পণ্য</button>
-      <button onclick="selectHeaderCategory('skin')">✨ Skin Care</button>
-      <button onclick="selectHeaderCategory('soap')">🧼 Soap</button>
-      <button onclick="selectHeaderCategory('cream')">🧴 Night Cream</button>
-      <button onclick="selectHeaderCategory('combo')">🎁 Combo Offer</button>
-    </div>
+ <div class="header-inner">
+  <div class="menu-wrap">
+   <button class="menu-dots" onclick="toggleCategoryMenu()" aria-label="ক্যাটাগরি মেনু">☰</button>
+   <div class="category-dropdown" id="headerCategoryMenu">
+    <button onclick="selectHeaderCategory('all')">🛍️ সব পণ্য</button>
+    <button onclick="selectHeaderCategory('skin')">✨ Skin Care</button>
+    <button onclick="selectHeaderCategory('soap')">🧼 Soap</button>
+    <button onclick="selectHeaderCategory('cream')">🧴 Night Cream</button>
+    <button onclick="selectHeaderCategory('combo')">🎁 Combo Offer</button>
+   </div>
   </div>
   <img class="logo" src="logo.png" alt="Beauty & Lifestyle Logo">
-
-  
-
-  <a href="#" class="page-name" onclick="goHome();return false;">
-    Beauty & Lifestyle
-  </a>
-
+  <a href="#" class="page-name" onclick="goHome();return false">Beauty & Lifestyle</a>
+  <div class="header-spacer"></div>
+  <button class="header-cart" onclick="openCart()">🛒 কার্ট (<span id="cartCount">0</span>)</button>
+ </div>
 </header>
-
-
-<div class="store-strip">
-  <span>⭐ Original Product</span><span>🚚 Free Delivery</span>
-  <span>💵 Cash On Delivery</span><span>💬 Customer Support</span>
-</div>
+<div class="store-strip"><span>⭐ Original Product</span><span>🚚 Free Delivery</span><span>💵 Cash On Delivery</span><span>💬 Customer Support</span></div>
 
 <main class="container">
-  <!-- Category and product listing replaces the old single-product hero/offer block -->
-  <section id="homeView" class="view active">
-    <h1 class="section-title">Popular Categories</h1>
-    <div class="categories" id="categoryList">
-      <button class="category-card active" data-category="all" onclick="showCategory('all',this)"><div class="category-icon">🛍️</div><h3>সব পণ্য</h3></button>
-      <button class="category-card" data-category="skin" onclick="showCategory('skin',this)"><div class="category-icon">✨</div><h3>Skin Care</h3></button>
-      <button class="category-card" data-category="soap" onclick="showCategory('soap',this)"><div class="category-icon">🧼</div><h3>Soap</h3></button>
-      <button class="category-card" data-category="cream" onclick="showCategory('cream',this)"><div class="category-icon">🧴</div><h3>Night Cream</h3></button>
-      <button class="category-card" data-category="combo" onclick="showCategory('combo',this)"><div class="category-icon">🎁</div><h3>Combo Offer</h3></button>
-    </div>
-    <div class="toolbar">
-      <h2 id="listingTitle">সকল পণ্য</h2>
-      <button class="cart-open" onclick="openCart()">🛒 কার্ট (<span id="cartCount">0</span>)</button>
-    </div>
-    <div class="product-grid" id="productGrid"></div>
-  </section>
-
-  <section id="detailView" class="view">
-    <button class="back-btn" onclick="goHome()">← পণ্যের তালিকায় ফিরে যান</button>
-    <div class="detail-layout" id="detailContent"></div>
-  </section>
-
-  <section id="cartView" class="view">
-    <button class="back-btn" onclick="goHome()">← কেনাকাটায় ফিরে যান</button>
-    <h1 class="section-title">আপনার শপিং কার্ট</h1>
-    <div class="cart-panel">
-      <div id="cartItems"></div>
-      <div class="cart-total"><span>সর্বমোট</span><span id="cartTotal">৳০</span></div>
-      <div class="checkout-actions">
-        <a class="whatsapp" id="whatsappCheckout" href="https://wa.me/8801616594439" target="_blank">WhatsApp-এ অর্ডার</a>
-        <a class="messenger" href="https://m.me/beauty0448" target="_blank">Messenger-এ অর্ডার</a>
-        <a class="google" href="https://docs.google.com/forms/d/e/1FAIpQLScLqj_X-24Lu7v-Jcpmlams-_5EtQ2zlciog7SSXAjR_4MwpQ/viewform" target="_blank">Google Form Order</a>
-      </div>
-      <p class="notice">Google Form-এ অর্ডার জমা দেওয়ার সময় কার্টের পণ্যের নাম ও পরিমাণ উল্লেখ করবেন।</p>
-    </div>
-  </section>
-
-  <!-- Existing landing-page content retained below the shop area -->
-  <section class="section">
-    <h2 class="section-title">প্রোডাক্ট গ্যালারি</h2>
-    <div class="gallery">
-      <img src="product1.jpg" alt="Product 1"><img src="product2.jpg" alt="Product 2">
-      <img src="product3.jpg" alt="Product 3"><img src="product4.jpg" alt="Product 4">
-      <img src="product5.jpg" alt="Product 5"><img src="product6.jpg" alt="Product 6">
-    </div>
+ <section id="homeView" class="view active">
+  <section class="hero">
+   <div>
+    <div class="hero-kicker">Beauty • Care • Lifestyle</div>
+    <h1>আপনার প্রতিদিনের সৌন্দর্যচর্চা হোক আরও সহজ</h1>
+    <p>পছন্দের স্কিন কেয়ার পণ্য বেছে নিন সহজেই। অর্ডার করুন ঘরে বসে, সুবিধাজনক Cash On Delivery-তে।</p>
+    <div class="hero-actions"><a class="hero-btn primary" href="#shop">এখনই কেনাকাটা করুন</a><a class="hero-btn light" href="#order">অর্ডার করতে যোগাযোগ</a></div>
+   </div>
+   <div class="hero-art" aria-hidden="true">🌸 ✨ 🧴</div>
   </section>
 
   <section class="section">
-    <h2 class="section-title">উপকারিতা</h2>
-    <div class="benefits">
-      <div class="card"><h3>Saffron Goat Milk Soap</h3><ul>
-        <li>স্কিন পরিষ্কার রাখতে সহায়ক</li><li>ট্যান কমাতে সহায়ক</li>
-        <li>স্কিন সফট রাখতে সহায়ক</li><li>স্কিন ফ্রেশ রাখতে সহায়ক</li>
-      </ul></div>
-      <div class="card"><h3>Premium Night Cream</h3><ul>
-        <li>স্কিন ময়েশ্চারাইজ রাখতে সহায়ক</li><li>উজ্জ্বলতা ধরে রাখতে সহায়ক</li>
-        <li>রাতের স্কিন কেয়ারের জন্য</li><li>দৈনিক ব্যবহারের উপযোগী</li>
-      </ul></div>
-    </div>
+   <h2 class="section-title">Shop by Category</h2>
+   <div class="categories" id="categoryList">
+    <button class="category-card active" data-category="all" onclick="showCategory('all',this)"><div class="category-icon">🛍️</div><h3>সব পণ্য</h3></button>
+    <button class="category-card" data-category="skin" onclick="showCategory('skin',this)"><div class="category-icon">✨</div><h3>Skin Care</h3></button>
+    <button class="category-card" data-category="soap" onclick="showCategory('soap',this)"><div class="category-icon">🧼</div><h3>Soap</h3></button>
+    <button class="category-card" data-category="cream" onclick="showCategory('cream',this)"><div class="category-icon">🧴</div><h3>Night Cream</h3></button>
+    <button class="category-card" data-category="combo" onclick="showCategory('combo',this)"><div class="category-icon">🎁</div><h3>Combo Offer</h3></button>
+   </div>
   </section>
 
-  <section class="section">
-    <h2 class="section-title">ভিডিও রিভিউ</h2>
-    <div class="video-box">VIDEO LINK HERE</div>
+  <section class="section" id="shop">
+   <div class="toolbar">
+    <h2 id="listingTitle">সকল পণ্য</h2>
+    <div class="search-wrap"><input id="productSearch" type="search" placeholder="পণ্যের নাম লিখে খুঁজুন..." oninput="searchProducts()"></div>
+   </div>
+   <div class="product-grid" id="productGrid"></div>
   </section>
+ </section>
 
-  <section class="section">
-    <h2 class="section-title">ব্যবহারের নিয়ম</h2>
-    <div class="steps">
-      <div class="step"><div class="number">1</div>সাবান দিয়ে মুখ পরিষ্কার করুন</div>
-      <div class="step"><div class="number">2</div>পরিষ্কার পানি দিয়ে ধুয়ে ফেলুন</div>
-      <div class="step"><div class="number">3</div>রাতে নাইট ক্রিম ব্যবহার করুন</div>
-    </div>
-  </section>
+ <section id="detailView" class="view">
+  <button class="back-btn" onclick="goHome()">← পণ্যের তালিকায় ফিরে যান</button>
+  <div class="detail-layout" id="detailContent"></div>
+ </section>
 
-  <section class="section">
-    <h2 class="section-title">Customer Reviews</h2>
-    <div class="review-grid">
-      <div class="placeholder">review1.jpg</div><div class="placeholder">review2.jpg</div>
-      <div class="placeholder">review3.jpg</div><div class="placeholder">review4.jpg</div>
-      <div class="placeholder">review5.jpg</div><div class="placeholder">review6.jpg</div>
-    </div>
-  </section>
+ <section id="cartView" class="view">
+  <button class="back-btn" onclick="goHome()">← কেনাকাটায় ফিরে যান</button>
+  <h1 class="section-title">আপনার শপিং কার্ট</h1>
+  <div class="cart-panel">
+   <div id="cartItems"></div>
+   <div class="cart-total"><span>সর্বমোট</span><span id="cartTotal">৳০</span></div>
+   <div class="checkout-actions">
+    <a class="whatsapp" id="whatsappCheckout" href="https://wa.me/8801616594439" target="_blank" rel="noopener">WhatsApp-এ অর্ডার</a>
+    <a class="messenger" href="https://m.me/beauty0448" target="_blank" rel="noopener">Messenger-এ অর্ডার</a>
+    <a class="google" href="https://docs.google.com/forms/d/e/1FAIpQLScLqj_X-24Lu7v-Jcpmlams-_5EtQ2zlciog7SSXAjR_4MwpQ/viewform" target="_blank" rel="noopener">Google Form Order</a>
+   </div>
+   <p class="notice">Google Form-এ অর্ডার জমা দেওয়ার সময় কার্টের পণ্যের নাম ও পরিমাণ উল্লেখ করবেন।</p>
+  </div>
+ </section>
 
-  <section class="section">
-    <h2 class="section-title">সাধারণ জিজ্ঞাসা</h2>
-    <details class="faq"><summary>ডেলিভারি কত দিনে?</summary><p>ঢাকার ভিতরে ১-২ দিন, বাইরে ২-৪ দিন।</p></details>
-    <details class="faq"><summary>Cash On Delivery আছে?</summary><p>হ্যাঁ, Cash On Delivery সুবিধা রয়েছে।</p></details>
-    <details class="faq"><summary>সারা বাংলাদেশে ডেলিভারি হয়?</summary><p>হ্যাঁ, সারা বাংলাদেশে ডেলিভারি করা হয়।</p></details>
-    <details class="faq"><summary>কিভাবে অর্ডার করবো?</summary><p>WhatsApp, Google Form অথবা Messenger এর মাধ্যমে অর্ডার করতে পারবেন।</p></details>
-  </section>
-
-  <!-- Original WhatsApp, Google Form and Messenger order buttons kept -->
-  <section class="section order-section">
-    <h2 class="section-title">অর্ডার করুন</h2>
-    <div class="whatsapp-top">
-      <a class="btn whatsapp-btn" href="https://wa.me/8801616594439" target="_blank">📱 WhatsApp Order</a>
-    </div>
-    <div class="order-buttons">
-      <a class="btn order-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScLqj_X-24Lu7v-Jcpmlams-_5EtQ2zlciog7SSXAjR_4MwpQ/viewform" target="_blank">🛒 Google Form Order</a>
-      <a class="btn msg-btn" href="https://m.me/beauty0448" target="_blank">✉️ Messenger Order</a>
-    </div>
-  </section>
+ <section class="section">
+  <h2 class="section-title">প্রোডাক্ট গ্যালারি</h2>
+  <div class="gallery">
+   <img src="product1.jpg" alt="Product 1"><img src="product2.jpg" alt="Product 2">
+   <img src="product3.jpg" alt="Product 3"><img src="product4.jpg" alt="Product 4">
+   <img src="product5.jpg" alt="Product 5"><img src="product6.jpg" alt="Product 6">
+  </div>
+ </section>
+ <section class="section">
+  <h2 class="section-title">আমাদের পণ্যের উপকারিতা</h2>
+  <div class="benefits">
+   <div class="info-card"><h3>Saffron Goat Milk Soap</h3><ul><li>স্কিন পরিষ্কার রাখতে সহায়ক</li><li>ট্যান কমাতে সহায়ক</li><li>স্কিন সফট রাখতে সহায়ক</li><li>স্কিন ফ্রেশ রাখতে সহায়ক</li></ul></div>
+   <div class="info-card"><h3>Premium Night Cream</h3><ul><li>স্কিন ময়েশ্চারাইজ রাখতে সহায়ক</li><li>উজ্জ্বলতা ধরে রাখতে সহায়ক</li><li>রাতের স্কিন কেয়ারের জন্য</li><li>দৈনিক ব্যবহারের উপযোগী</li></ul></div>
+  </div>
+ </section>
+ <section class="section"><h2 class="section-title">ভিডিও রিভিউ</h2><div class="video-box">এখানে আপনার ভিডিও লিংক বসাবেন</div></section>
+ <section class="section">
+  <h2 class="section-title">ব্যবহারের নিয়ম</h2>
+  <div class="steps">
+   <div class="step"><div class="number">1</div>সাবান দিয়ে মুখ পরিষ্কার করুন</div>
+   <div class="step"><div class="number">2</div>পরিষ্কার পানি দিয়ে ধুয়ে ফেলুন</div>
+   <div class="step"><div class="number">3</div>রাতে নাইট ক্রিম ব্যবহার করুন</div>
+  </div>
+ </section>
+ <section class="section">
+  <h2 class="section-title">Customer Reviews</h2>
+  <p class="section-sub">কাস্টমারের মতামত ও অভিজ্ঞতা</p>
+  <div class="review-grid">
+   <div class="review-card"><div class="stars">★★★★★</div><p>আপনার কাস্টমারের রিভিউ এখানে যোগ করুন।</p></div>
+   <div class="review-card"><div class="stars">★★★★★</div><p>আপনার কাস্টমারের রিভিউ এখানে যোগ করুন।</p></div>
+   <div class="review-card"><div class="stars">★★★★★</div><p>আপনার কাস্টমারের রিভিউ এখানে যোগ করুন।</p></div>
+  </div>
+ </section>
+ <section class="section">
+  <h2 class="section-title">সাধারণ জিজ্ঞাসা</h2>
+  <details class="faq"><summary>ডেলিভারি কত দিনে?</summary><p>ঢাকার ভিতরে ১-২ দিন, বাইরে ২-৪ দিন।</p></details>
+  <details class="faq"><summary>Cash On Delivery আছে?</summary><p>হ্যাঁ, Cash On Delivery সুবিধা রয়েছে।</p></details>
+  <details class="faq"><summary>সারা বাংলাদেশে ডেলিভারি হয়?</summary><p>হ্যাঁ, সারা বাংলাদেশে ডেলিভারি করা হয়।</p></details>
+  <details class="faq"><summary>কিভাবে অর্ডার করবো?</summary><p>WhatsApp, Google Form অথবা Messenger এর মাধ্যমে অর্ডার করতে পারবেন।</p></details>
+ </section>
+ <section class="section order-section" id="order">
+  <h2 class="section-title">অর্ডার করুন</h2>
+  <div><a class="btn whatsapp-btn" href="https://wa.me/8801616594439" target="_blank" rel="noopener">📱 WhatsApp Order</a></div>
+  <div class="order-buttons">
+   <a class="btn order-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScLqj_X-24Lu7v-Jcpmlams-_5EtQ2zlciog7SSXAjR_4MwpQ/viewform" target="_blank" rel="noopener">🛒 Google Form Order</a>
+   <a class="btn msg-btn" href="https://m.me/beauty0448" target="_blank" rel="noopener">✉️ Messenger Order</a>
+  </div>
+ </section>
 </main>
-
-<footer class="footer">
-  <h2>Beauty & Lifestyle</h2>
-  <p>Premium Skincare Products</p>
-  <p>Facebook: https://www.facebook.com/beauty0448</p>
-</footer>
-<div class="sticky"><a href="https://m.me/beauty0448" target="_blank">🛒 এখনই অর্ডার করুন</a></div>
+<footer class="footer"><h2>Beauty & Lifestyle</h2><p>Premium Skincare Products</p><p>Facebook: facebook.com/beauty0448</p></footer>
+<div class="sticky"><a href="https://m.me/beauty0448" target="_blank" rel="noopener">🛒 এখনই অর্ডার করুন</a></div>
 
 <script>
-// পণ্যের নাম, দাম ও ছবির ফাইল এখানে সেট করবেন। নতুন পণ্য যোগ করতে একই format-এ আরেকটি item যোগ করুন।
-const products = [
-  {id:1,name:"Premium Saffron Skincare Combo",category:["skin","combo"],price:965,oldPrice:1115,image:"image1.jpg",description:"Saffron Goat Milk Soap + Premium Saffron Night Cream"},
-  {id:2,name:"Saffron Goat Milk Soap",category:["skin","soap"],price:null,oldPrice:null,image:"product1.jpg",description:"দাম জানতে WhatsApp অথবা Messenger-এ যোগাযোগ করুন।"},
-  {id:3,name:"Premium Saffron Night Cream",category:["skin","cream"],price:null,oldPrice:null,image:"product2.jpg",description:"দাম জানতে WhatsApp অথবা Messenger-এ যোগাযোগ করুন।"}
+const products=[
+ {id:1,name:"Premium Saffron Skincare Combo",category:["skin","combo"],price:965,oldPrice:1115,image:"image1.jpg",description:"Saffron Goat Milk Soap + Premium Saffron Night Cream"},
+ {id:2,name:"Saffron Goat Milk Soap",category:["skin","soap"],price:null,oldPrice:null,image:"product1.jpg",description:"দাম জানতে WhatsApp অথবা Messenger-এ যোগাযোগ করুন।"},
+ {id:3,name:"Premium Saffron Night Cream",category:["skin","cream"],price:null,oldPrice:null,image:"product2.jpg",description:"দাম জানতে WhatsApp অথবা Messenger-এ যোগাযোগ করুন।"}
 ];
-let currentProduct=null,detailQty=1,cart=[];
+let currentProduct=null,detailQty=1,cart=[],activeCategory="all";
 const taka=n=>"৳"+Number(n).toLocaleString("en-US");
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 function goHome(){showView("homeView");}
- 
-
-function toggleCategoryMenu(){
-  document.getElementById("headerCategoryMenu")
-    .classList.toggle("show");
-}
-
-document.addEventListener("click", function(event){
-  const menu = document.querySelector(".header-menu");
-  const dropdown = document.getElementById("headerCategoryMenu");
-
-  if(menu && dropdown && !menu.contains(event.target)){
-    dropdown.classList.remove("show");
-  }
-});
-
-function selectHeaderCategory(category){
-  const button=document.querySelector(
-    `.category-card[data-category="${category}"]`
-  );
-
-  showCategory(category,button);
-
-  document.getElementById("headerCategoryMenu")
-    .classList.remove("show");
-
-  goHome();
-}
-
-function showCategory(category,button){
-  document.querySelectorAll(".category-card").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");
-  const names={all:"সকল পণ্য",skin:"Skin Care",soap:"Soap",cream:"Night Cream",combo:"Combo Offer"};
-  document.getElementById("listingTitle").textContent=names[category]||"পণ্য";
-  const list=products.filter(p=>category==="all"||p.category.includes(category)),grid=document.getElementById("productGrid");
-  if(!list.length){grid.innerHTML='<div class="empty-message">এই ক্যাটাগরিতে এখনো পণ্য যোগ করা হয়নি।</div>';return;}
-  grid.innerHTML=list.map(p=>`<article class="product-card" onclick="openProduct(${p.id})">
-    <img src="${p.image}" alt="${p.name}"><div class="product-info"><h3>${p.name}</h3>
-    <div class="price">${p.price===null?"দাম জানতে ইনবক্স":taka(p.price)} ${p.oldPrice?`<span class="old-price">${taka(p.oldPrice)}</span>`:""}</div>
-    <button class="primary-btn" type="button" onclick="event.stopPropagation();openProduct(${p.id})">বিস্তারিত দেখুন</button></div></article>`).join("");
-}
-function openProduct(id){
-  currentProduct=products.find(p=>p.id===id);detailQty=1;const p=currentProduct;
-  document.getElementById("detailContent").innerHTML=`<div><img class="detail-image" src="${p.image}" alt="${p.name}"></div><div>
-    <h1 class="detail-title">${p.name}</h1><div class="price">${p.price===null?"দাম জানতে ইনবক্স":taka(p.price)} ${p.oldPrice?`<span class="old-price">${taka(p.oldPrice)}</span>`:""}</div>
-    <p class="detail-description">${p.description}</p><div class="quantity"><b>Qty</b><button onclick="changeDetailQty(-1)">−</button><span id="detailQty">1</span><button onclick="changeDetailQty(1)">+</button></div>
-    <div class="detail-actions"><button class="primary-btn" onclick="orderCurrentProduct()">🛒 অর্ডার করুন</button>
-    <button class="secondary-btn" onclick="addToCart()">＋ কার্টে যোগ করুন</button>
-    <a class="green-btn" href="tel:01616594439">☎ কল করুন</a></div></div>`;
-  showView("detailView");
-}
+function toggleCategoryMenu(){document.getElementById("headerCategoryMenu").classList.toggle("show");}
+document.addEventListener("click",e=>{const menu=document.querySelector(".menu-wrap"),drop=document.getElementById("headerCategoryMenu");if(menu&&!menu.contains(e.target))drop.classList.remove("show");});
+function selectHeaderCategory(category){const btn=document.querySelector(`.category-card[data-category="${category}"]`);showCategory(category,btn);document.getElementById("headerCategoryMenu").classList.remove("show");goHome();document.getElementById("shop").scrollIntoView({behavior:"smooth"});}
+function showCategory(category,button){activeCategory=category;document.querySelectorAll(".category-card").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");const names={all:"সকল পণ্য",skin:"Skin Care",soap:"Soap",cream:"Night Cream",combo:"Combo Offer"};document.getElementById("listingTitle").textContent=names[category]||"পণ্য";renderProducts();}
+function searchProducts(){renderProducts();}
+function renderProducts(){const term=(document.getElementById("productSearch")?.value||"").trim().toLowerCase();const list=products.filter(p=>(activeCategory==="all"||p.category.includes(activeCategory))&&p.name.toLowerCase().includes(term));const grid=document.getElementById("productGrid");if(!list.length){grid.innerHTML='<div class="empty-message">কোনো পণ্য পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</div>';return;}grid.innerHTML=list.map(p=>`<article class="product-card" onclick="openProduct(${p.id})"><img src="${p.image}" alt="${p.name}"><div class="product-info"><h3>${p.name}</h3><div class="price">${p.price===null?"দাম জানতে ইনবক্স":taka(p.price)} ${p.oldPrice?`<span class="old-price">${taka(p.oldPrice)}</span>`:""}</div><button class="primary-btn" type="button" onclick="event.stopPropagation();openProduct(${p.id})">বিস্তারিত দেখুন</button></div></article>`).join("");}
+function openProduct(id){currentProduct=products.find(p=>p.id===id);detailQty=1;const p=currentProduct;document.getElementById("detailContent").innerHTML=`<div><img class="detail-image" src="${p.image}" alt="${p.name}"></div><div><h1 class="detail-title">${p.name}</h1><div class="price">${p.price===null?"দাম জানতে ইনবক্স":taka(p.price)} ${p.oldPrice?`<span class="old-price">${taka(p.oldPrice)}</span>`:""}</div><p class="detail-description">${p.description}</p><div class="quantity"><b>Qty</b><button onclick="changeDetailQty(-1)">−</button><span id="detailQty">1</span><button onclick="changeDetailQty(1)">+</button></div><div class="detail-actions"><button class="primary-btn" onclick="orderCurrentProduct()">🛒 অর্ডার করুন</button><button class="secondary-btn" onclick="addToCart()">＋ কার্টে যোগ করুন</button><a class="green-btn" href="tel:01616594439">☎ কল করুন</a></div></div>`;showView("detailView");}
 function changeDetailQty(change){detailQty=Math.max(1,detailQty+change);document.getElementById("detailQty").textContent=detailQty;}
 function addToCart(){if(!currentProduct)return;const found=cart.find(i=>i.id===currentProduct.id);if(found)found.qty+=detailQty;else cart.push({id:currentProduct.id,qty:detailQty});updateCartCount();openCart();}
 function orderCurrentProduct(){if(!currentProduct)return;if(currentProduct.price===null){window.open("https://m.me/beauty0448","_blank");return;}const msg=`আমি ${currentProduct.name} অর্ডার করতে চাই। পরিমাণ: ${detailQty}। মোট: ${taka(currentProduct.price*detailQty)}`;window.open("https://wa.me/8801616594439?text="+encodeURIComponent(msg),"_blank");}
 function updateCartCount(){document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);}
-function openCart(){
-  const box=document.getElementById("cartItems");
-  if(!cart.length){box.innerHTML='<div class="empty-message">আপনার কার্ট এখনো খালি। পছন্দের পণ্য কার্টে যোগ করুন।</div>';document.getElementById("cartTotal").textContent="৳০";document.getElementById("whatsappCheckout").href="https://wa.me/8801616594439";}
-  else{
-    box.innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return `<div class="cart-row"><img src="${p.image}" alt="${p.name}"><div><h4>${p.name}</h4><div class="cart-qty"><button onclick="changeCartQty(${p.id},-1)">−</button><span>${i.qty}</span><button onclick="changeCartQty(${p.id},1)">+</button></div><small>${p.price===null?"দাম জানতে ইনবক্স":taka(p.price*i.qty)}</small></div><button onclick="removeFromCart(${p.id})">বাদ দিন</button></div>`;}).join("");
-    const total=cart.reduce((s,i)=>{const p=products.find(x=>x.id===i.id);return s+(p.price||0)*i.qty;},0),unknown=cart.some(i=>products.find(p=>p.id===i.id).price===null);
-    document.getElementById("cartTotal").textContent=(unknown?"দাম নিশ্চিত করতে হবে · ":"")+taka(total);
-    const msg="আমি এই পণ্যগুলো অর্ডার করতে চাই:\n"+cart.map(i=>{const p=products.find(x=>x.id===i.id);return `${p.name} - ${i.qty} পিস - ${p.price===null?"দাম জানতে চাই":taka(p.price*i.qty)}`;}).join("\n")+"\nমোট (যেসব পণ্যের দাম নির্ধারিত): "+taka(total);
-    document.getElementById("whatsappCheckout").href="https://wa.me/8801616594439?text="+encodeURIComponent(msg);
-  }
-  showView("cartView");
-}
+function openCart(){const box=document.getElementById("cartItems");if(!cart.length){box.innerHTML='<div class="empty-message">আপনার কার্ট এখনো খালি। পছন্দের পণ্য কার্টে যোগ করুন।</div>';document.getElementById("cartTotal").textContent="৳০";document.getElementById("whatsappCheckout").href="https://wa.me/8801616594439";}else{box.innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return `<div class="cart-row"><img src="${p.image}" alt="${p.name}"><div><h4>${p.name}</h4><div class="cart-qty"><button onclick="changeCartQty(${p.id},-1)">−</button><span>${i.qty}</span><button onclick="changeCartQty(${p.id},1)">+</button></div><small>${p.price===null?"দাম জানতে ইনবক্স":taka(p.price*i.qty)}</small></div><button class="remove" onclick="removeFromCart(${p.id})">বাদ দিন</button></div>`;}).join("");const total=cart.reduce((s,i)=>{const p=products.find(x=>x.id===i.id);return s+(p.price||0)*i.qty;},0),unknown=cart.some(i=>products.find(p=>p.id===i.id).price===null);document.getElementById("cartTotal").textContent=(unknown?"দাম নিশ্চিত করতে হবে · ":"")+taka(total);const msg="আমি এই পণ্যগুলো অর্ডার করতে চাই:\n"+cart.map(i=>{const p=products.find(x=>x.id===i.id);return `${p.name} - ${i.qty} পিস - ${p.price===null?"দাম জানতে চাই":taka(p.price*i.qty)}`;}).join("\n")+"\nমোট (যেসব পণ্যের দাম নির্ধারিত): "+taka(total);document.getElementById("whatsappCheckout").href="https://wa.me/8801616594439?text="+encodeURIComponent(msg);}showView("cartView");}
 function changeCartQty(id,change){const item=cart.find(i=>i.id===id);if(!item)return;item.qty+=change;if(item.qty<1)cart=cart.filter(i=>i.id!==id);updateCartCount();openCart();}
 function removeFromCart(id){cart=cart.filter(i=>i.id!==id);updateCartCount();openCart();}
 showCategory("all",document.querySelector('[data-category="all"]'));
