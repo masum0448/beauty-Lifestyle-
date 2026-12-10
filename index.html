@@ -299,6 +299,16 @@ function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.
 function goHome(){showView("homeView");}
  
 function toggleCategoryMenu(){
+ 
+document.addEventListener("click", function(event) {
+  const menu = document.querySelector(".header-menu");
+  const dropdown = document.getElementById("headerCategoryMenu");
+
+  if (menu && dropdown && !menu.contains(event.target)) {
+    dropdown.classList.remove("show");
+  }
+});
+
   document.getElementById("headerCategoryMenu")
     .classList.toggle("show");
 }
