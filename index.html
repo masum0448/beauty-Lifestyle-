@@ -296,6 +296,25 @@ let currentProduct=null,detailQty=1,cart=[];
 const taka=n=>"৳"+Number(n).toLocaleString("en-US");
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 function goHome(){showView("homeView");}
+ 
+function toggleCategoryMenu(){
+  document.getElementById("headerCategoryMenu")
+    .classList.toggle("show");
+}
+
+function selectHeaderCategory(category){
+  const button=document.querySelector(
+    `.category-card[data-category="${category}"]`
+  );
+
+  showCategory(category,button);
+
+  document.getElementById("headerCategoryMenu")
+    .classList.remove("show");
+
+  goHome();
+}
+
 function showCategory(category,button){
   document.querySelectorAll(".category-card").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");
   const names={all:"সকল পণ্য",skin:"Skin Care",soap:"Soap",cream:"Night Cream",combo:"Combo Offer"};
