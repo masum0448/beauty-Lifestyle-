@@ -143,9 +143,29 @@ a{text-decoration:none}
 </style>
 </head>
 <body>
+
 <header class="top-header">
+
   <img class="logo" src="logo.png" alt="Beauty & Lifestyle Logo">
-  <div class="page-name">Beauty & Lifestyle</div>
+
+  <div class="header-menu">
+    <button class="menu-dots" onclick="toggleCategoryMenu()">⋮</button>
+
+    <div class="category-dropdown" id="headerCategoryMenu">
+      <button onclick="selectHeaderCategory('all')">🛍️ সব পণ্য</button>
+      <button onclick="selectHeaderCategory('skin')">✨ Skin Care</button>
+      <button onclick="selectHeaderCategory('soap')">🧼 Soap</button>
+      <button onclick="selectHeaderCategory('cream')">🧴 Night Cream</button>
+      <button onclick="selectHeaderCategory('combo')">🎁 Combo Offer</button>
+    </div>
+  </div>
+
+  <a href="#" class="page-name" onclick="goHome();return false;">
+    Beauty & Lifestyle
+  </a>
+
+</header>
+
 </header>
 <div class="store-strip">
   <span>⭐ Original Product</span><span>🚚 Free Delivery</span>
