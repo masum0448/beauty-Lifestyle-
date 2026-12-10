@@ -298,20 +298,20 @@ const taka=n=>"৳"+Number(n).toLocaleString("en-US");
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 function goHome(){showView("homeView");}
  
+
 function toggleCategoryMenu(){
- 
-document.addEventListener("click", function(event) {
-  const menu = document.querySelector(".header-menu");
-  const dropdown = document.getElementById("headerCategoryMenu");
-
-  if (menu && dropdown && !menu.contains(event.target)) {
-    dropdown.classList.remove("show");
-  }
-});
-
   document.getElementById("headerCategoryMenu")
     .classList.toggle("show");
 }
+
+document.addEventListener("click", function(event){
+  const menu = document.querySelector(".header-menu");
+  const dropdown = document.getElementById("headerCategoryMenu");
+
+  if(menu && dropdown && !menu.contains(event.target)){
+    dropdown.classList.remove("show");
+  }
+});
 
 function selectHeaderCategory(category){
   const button=document.querySelector(
